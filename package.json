@@ -1,0 +1,65 @@
+{
+  "name": "vellum-editor",
+  "version": "1.0.0",
+  "description": "Vellum is a modular React rich text editor built on TipTap with pluggable image storage providers and customizable UI.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && vite build && tsc -p tsconfig.build.json",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run build && npm run pack:check"
+  },
+  "keywords": [
+    "editor",
+    "rich-text",
+    "tiptap",
+    "react",
+    "wysiwyg",
+    "image-upload",
+    "content-editor"
+  ],
+  "author": "webgrasper (Amaan)",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@tiptap/extension-highlight": "^3.7.2",
+    "@tiptap/extension-image": "^3.7.2",
+    "@tiptap/extension-link": "^3.7.2",
+    "@tiptap/extension-placeholder": "^3.7.2",
+    "@tiptap/react": "^3.7.2",
+    "@tiptap/starter-kit": "^3.7.2",
+    "lucide-react": "^0.542.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}
