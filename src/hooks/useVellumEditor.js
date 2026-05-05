@@ -4,7 +4,7 @@ import Highlight from '@tiptap/extension-highlight';
 import LinkExtension from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import CustomImage from '../extensions/CustomImage';
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 
 /**
  * Custom Hook to initialize and manage the TipTap editor instance for Vellum
@@ -15,6 +15,7 @@ import { useRef } from 'react';
  * @param {function(string):void} params.onImageRemoved - Triggered when an image with a fileId is deleted from the editor.
  */
 export const useVellumEditor = ({ 
+  value,
   onChange, 
   placeholder, 
   onImageRemoved, 
@@ -37,7 +38,7 @@ export const useVellumEditor = ({
         openOnClick: false,
       })
     ],
-    content: '',
+    content: value || '',
     onUpdate: ({ editor }) => {
       const html = editor.getHTML();
       const cleanedHtml = html === '<p></p>' ? '' : html;
@@ -68,6 +69,13 @@ export const useVellumEditor = ({
       },
     },
   });
+
+  // Handle external content updates
+  useEffect(() => {
+    if (editor && value !== undefined && value !== editor.getHTML()) {
+      editor.commands.setContent(value);
+    }
+  }, [value, editor]);
 
   return editor;
 };

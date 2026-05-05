@@ -35,6 +35,7 @@ import styles from './VellumEditor.module.css';
  * Vellum - A Modular, Framework-Agnostic Rich Text Editor
  * 
  * @param {Object} props
+ * @param {string} [props.value] - Initial or reactive content (HTML string).
  * @param {function(string):void} props.onChange - Triggered whenever content changes. Returns HTML string.
  * @param {VellumPlaceholder} [props.placeholder] - Customize the editor placeholder look.
  * @param {VellumIconPack} [props.iconPack] - Override any of the Lucide icons.
@@ -43,6 +44,7 @@ import styles from './VellumEditor.module.css';
  * @param {VellumStorage} [props.storage] - Storage provider configuration.
  */
 export default function VellumEditor({
+  value,
   onChange,
   placeholder = {},
   iconPack = {},
@@ -60,6 +62,7 @@ export default function VellumEditor({
 
   // Initialize Editor Hook
   const editor = useVellumEditor({
+    value,
     onChange,
     placeholder,
     onImageRemoved: (fileId) => {
